@@ -1,0 +1,39 @@
+# Hyperautomaton model
+
+## Short description
+The model describes an application and its user as a hypersystem: a finite-state automaton over the product of the system's states and the user's states. In it, user flow is a class of views of the hyperautomaton that abstract away the system and show transitions only in terms of the user's state.
+
+## Full description
+
+**System.** The application's system is a finite-state automaton. Its state holds the variables of all users at once. Time is discrete: everything that happens in the system during one tick counts as a single event, that is, one transition along an arrow. There is no parallelism, all transitions are sequential.
+
+**Hypersystem.** The user is also a system, that is, a set of variables. The Cartesian product of the system and the user gives the hypersystem, and the automaton over its states is called the hyperautomaton.
+
+**Level of detail.** An automaton depends on how the variables are chosen. Variables can be combined and renamed: a set of bits becomes the variable "user name", a set of variables becomes a database. The most detailed model, where every bit is a separate variable, is the infinite automaton. It exists mathematically, but it can be neither imagined nor built, only approached. It serves as the reference point. At the other pole is the zero automaton: a single state that is both initial and terminal and abstracts everything. It can be drawn. The zero and infinite automata are called trivial: they are nearly meaningless, but they make the scale complete.
+
+**Views.** Automata between the poles are called views. The word "view" is used as a synonym for "automaton". Abstraction means: a state abstracts variable A if it stands for all states of the underlying view in which A has some particular value.
+
+**Classes of views.** Views split into two pure classes. The first abstracts the user and shows the work of the system itself. The second abstracts the system and shows the hyperautomaton's transitions from the user's point of view. This second class is user flow. User flow is a class, and a drawn automaton is its concrete realization; the same user flow can be drawn in different ways. A pure user flow suits an external consumer. For development, mixed views are more useful, where both user variables and system variables are visible.
+
+**Subhypersystems.** The whole hypersystem is unimaginably large, so in practice we work with subhypersystems. The same rules apply to each as to the whole: it has its own zero and its own infinite automaton. These are not the same zero and infinity as the whole hypersystem's, just as a subgroup has its own properties in group theory. This self-similarity lets us treat any subhypersystem as a hypersystem in its own right.
+
+**Space of views.** Views have three axes. The structural axis: the split into subsystems, from a huge enclosing system down to the chosen subsystem. The plane of variables, in fact a hyperplane: the choice of the set of variables to abstract, that is, whose point of view we take. The height axis: the level of abstraction from the zero automaton to the infinite one. The plane of variables offers many degrees of freedom, while height is a single line.
+
+**Drawing elements.** A circle is a state of the automaton over the chosen variables and level of abstraction. The initial state is marked by an incoming arrow from nowhere, as in standard automaton notation. A rectangle is a collapsed subsystem: a part of the automaton we want to see but whose internals we do not want to know. Only its inputs and outputs are known. A required trait of a rectangle: it contains sequential transitions inside, otherwise simple abstraction would do. An automaton with rectangles can be drawn directly, without obtaining it by collapsing an automaton with circles.
+
+**Redrawing rules.** The word "transitions" is reserved for the arrows inside an automaton. Arrows between automata are called redrawing rules; they transform one automaton into another. There are two kinds of abstraction and their inverse operations.
+
+- Alpha abstraction (simple, parallel). One variable is removed, and states that differed only by it are grouped. The removed variable becomes a parameter of the step between automata. Several groups may result. The automaton is rebuilt in the process: if different paths led to the grouped states, redrawing is not just replacing the circles with one. This is movement toward the zero automaton, simultaneously up in height and across the plane of variables.
+- Alpha concretization: the reverse movement.
+- Beta abstraction (complex, sequential, subautomaton abstraction). A subautomaton with its inputs and outputs is enclosed in a rectangle, and its internal structure is not drawn in the new diagram. This is abstraction of a sequence of transitions.
+- Beta concretization: opening a rectangle. A rectangle denotes a subsystem as an ideal object that may have several views. Which one results depends on the view's coordinates: the set of variables, the level of abstraction and the structural level. It is not required to open it in the same coordinates in which the rectangle itself is drawn. The beta operations are inverse to each other at the level of the subsystem, and up to the chosen coordinates at the level of concrete automata.
+
+## Key concepts
+- Main goal: to build clear models that let us survey the whole system and see the relations between its parts.
+- The model formalizes the notion of user flow and defines its place in the overall space of views of a hypersystem.
+- Every view sits in a space with axes of structure, variables and level of abstraction, so we can speak of moving between views.
+- Different views of one hypersystem are linked by redrawing rules rather than built independently.
+- Self-similarity: any subhypersystem is itself a hypersystem with its own zero and infinity.
+
+## Implementation tips
+See tips.txt.
